@@ -1,0 +1,28 @@
+# Secrets, credentials, and keys
+.env
+.env.*
+*.key
+*.pem
+*.crt
+*.p12
+*.ovpn
+*.wg
+
+# Disk images & large VM artifacts
+*.iso
+*.img
+*.qcow2
+*.vmdk
+*.ova
+
+# Local backups & logs
+*.bak
+*.log
+backups/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~

@@ -1,0 +1,20 @@
+# Example /etc/network/interfaces for Proxmox VE host
+# Adapt interface names (eno1, eno2) to match your hardware (`ip link show`).
+
+# WAN Bridge — dedicated to Sophos WAN
+auto vmbr0
+iface vmbr0 inet manual
+    bridge-ports eno1
+    bridge-stp off
+    bridge-fd 0
+    # NO IP address here — Sophos handles WAN
+
+# LAN Bridge — trunk carrying all VLANs
+auto vmbr1
+iface vmbr1 inet manual
+    bridge-ports eno2
+    bridge-stp off
+    bridge-fd 0
+    bridge-vlan-aware yes
+    # Host management IP (VLAN 10)
+    # Configure via vmbr1.10 sub-interface if needed
